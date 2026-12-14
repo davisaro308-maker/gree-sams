@@ -116,7 +116,7 @@ if not st.session_state.get("auth"):
 
 user={"id":st.session_state.user_id,"username":st.session_state.username,"full_name":st.session_state.full_name,"role":st.session_state.role}
 with st.sidebar:
-    st.image(str(APP_DIR / "green_sams_logo.jpg"), use_container_width=True)
+    st.image(str(APP_DIR / "logo.jpg"), use_container_width=True)
     st.markdown("## GREEN SAMS")
     st.caption(f"Garden Management System · {user['full_name']} · {user['role']}")
     page=st.radio("Navigation",["Dashboard","Plants","Garden Locations","Tasks","Watering","Growth Monitoring","Expenses","Reports","Profile"] + (["User Management","Settings"] if user["role"]=="Admin" else []))
