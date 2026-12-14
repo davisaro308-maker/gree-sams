@@ -96,7 +96,7 @@ def img(path, width=240):
 def login_screen():
     left, center, right = st.columns([1, 1.2, 1])
     with center:
-        st.image(str(APP_DIR / "green_sams_logo.jpg"), use_container_width=True)
+        st.image(str(APP_DIR / "logo.jpg"), use_container_width=True)
     st.markdown("<h1 style='text-align:center'>GREEN SAMS</h1><p style='text-align:center'>Seminary Garden Management System</p>",unsafe_allow_html=True)
     with st.form("login"):
         u=st.text_input("Username")
