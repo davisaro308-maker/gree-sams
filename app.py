@@ -94,7 +94,10 @@ def img(path, width=240):
     if path and (APP_DIR/path).exists(): st.image(str(APP_DIR/path), width=width)
 
 def login_screen():
-    st.markdown("<h1 style='text-align:center'>🌿 Seminary Garden Manager</h1><p style='text-align:center'>Plant • Garden • Growth • Sustainability</p>",unsafe_allow_html=True)
+    left, center, right = st.columns([1, 1.2, 1])
+    with center:
+        st.image(str(APP_DIR / "green_sams_logo.jpg"), use_container_width=True)
+    st.markdown("<h1 style='text-align:center'>GREEN SAMS</h1><p style='text-align:center'>Seminary Garden Management System</p>",unsafe_allow_html=True)
     with st.form("login"):
         u=st.text_input("Username")
         p=st.text_input("Password",type="password")
@@ -113,8 +116,9 @@ if not st.session_state.get("auth"):
 
 user={"id":st.session_state.user_id,"username":st.session_state.username,"full_name":st.session_state.full_name,"role":st.session_state.role}
 with st.sidebar:
-    st.markdown("## 🌱 Garden Manager")
-    st.caption(f"{user['full_name']} · {user['role']}")
+    st.image(str(APP_DIR / "green_sams_logo.jpg"), use_container_width=True)
+    st.markdown("## GREEN SAMS")
+    st.caption(f"Garden Management System · {user['full_name']} · {user['role']}")
     page=st.radio("Navigation",["Dashboard","Plants","Garden Locations","Tasks","Watering","Growth Monitoring","Expenses","Reports","Profile"] + (["User Management","Settings"] if user["role"]=="Admin" else []))
     if st.button("Log out",use_container_width=True):
         for k in ["auth","user_id","username","full_name","role"]: st.session_state.pop(k,None)
